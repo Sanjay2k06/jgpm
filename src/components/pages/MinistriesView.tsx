@@ -20,7 +20,7 @@ const PROGRAM_IMAGES = [
 const PROGRAM_HREFS = [
   "/prayer",
   MINISTRY_INFO.youtubeUrl,
-  "/media",
+  "/programs",
   "/contact",
 ];
 

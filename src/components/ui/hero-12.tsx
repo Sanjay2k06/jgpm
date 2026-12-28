@@ -52,9 +52,9 @@ export function Hero12({
   const Item = animate ? motion.div : "div";
 
   return (
-    <section className="w-full bg-[#fffdf7] pt-24 pb-6 sm:pt-28 sm:pb-10">
+    <section className="w-full bg-white pt-24 sm:pt-28">
       <Wrapper
-        className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10"
+        className="mx-auto w-full max-w-[1440px] px-4 pb-8 sm:px-6 sm:pb-10 lg:px-10"
         {...(animate
           ? {
               variants: container,
@@ -68,11 +68,11 @@ export function Hero12({
           {...(animate ? { variants: item } : {})}
         >
           {established && (
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#5c574f]">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#0075de]">
               {established}
             </p>
           )}
-          <h1 className="font-serif text-4xl font-bold uppercase leading-[0.98] tracking-tight text-[#0a0a0a] [text-wrap:balance] sm:text-6xl lg:text-7xl">
+          <h1 className="font-serif text-4xl font-bold uppercase leading-[0.98] tracking-tight text-[#0d0d0d] [text-wrap:balance] sm:text-6xl lg:text-7xl">
             {title}
           </h1>
         </Item>
@@ -82,7 +82,7 @@ export function Hero12({
           {...(animate ? { variants: item } : {})}
         >
           {description ? (
-            <p className="max-w-xl text-sm leading-relaxed text-[#5c574f] sm:text-base">
+            <p className="max-w-xl text-sm leading-relaxed text-[#615d59] sm:text-base">
               {description}
             </p>
           ) : (
@@ -92,7 +92,7 @@ export function Hero12({
           {primaryCTA?.ctaEnabled && primaryCTA.link && (
             <Link
               href={primaryCTA.link}
-              className="group inline-flex w-fit shrink-0 items-center gap-3 rounded-full bg-[#0a0a0a] py-2 pr-2 pl-5 text-xs font-semibold uppercase tracking-[0.14em] text-[#fffdf7] shadow-sm transition-colors hover:bg-neutral-800 sm:text-sm"
+              className="group inline-flex w-fit shrink-0 items-center gap-3 rounded-full bg-[#000000] py-2 pr-2 pl-5 text-xs font-semibold uppercase tracking-[0.14em] text-white shadow-sm transition-colors hover:bg-black/75 sm:text-sm"
             >
               <span>{primaryCTA.text}</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 transition-transform group-hover:translate-x-0.5">
@@ -101,25 +101,22 @@ export function Hero12({
             </Link>
           )}
         </Item>
-
-        {/* Rounded Full-Width Hero Photo Showcase */}
-        <Item
-          className="relative mt-8 h-[360px] w-full overflow-hidden rounded-3xl bg-neutral-200 shadow-sm sm:mt-10 sm:h-[500px] lg:h-[620px]"
-          {...(animate ? { variants: item } : {})}
-        >
-          {useSlideshow ? (
-            <HeroBackdrop />
-          ) : backgroundImage ? (
-            /* eslint-disable-next-line @next/next/no-img-element */
-            <img
-              src={backgroundImage}
-              alt={backgroundAlt}
-              decoding="async"
-              className="h-full w-full object-cover object-[50%_20%]"
-            />
-          ) : null}
-        </Item>
       </Wrapper>
+
+      {/* Full-Bleed Edge-to-Edge Hero Photo Showcase */}
+      <div className="relative h-[380px] w-full overflow-hidden bg-neutral-200 sm:h-[520px] lg:h-[640px]">
+        {useSlideshow ? (
+          <HeroBackdrop />
+        ) : backgroundImage ? (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            src={backgroundImage}
+            alt={backgroundAlt}
+            decoding="async"
+            className="h-full w-full object-cover object-[50%_20%]"
+          />
+        ) : null}
+      </div>
     </section>
   );
 }

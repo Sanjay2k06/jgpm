@@ -65,7 +65,7 @@ export function VideoScrollHero({
     <div className={`relative ${className}`}>
       <div
         ref={containerRef}
-        className="relative h-[180vh] bg-[#fffdf7]"
+        className="relative h-[180vh] bg-white"
       >
         {/* Sticky Scaling Container */}
         <div className="sticky top-0 z-10 flex h-screen w-full items-center justify-center overflow-hidden">

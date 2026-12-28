@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BookOpen, MapPin } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import Timeline from "@/components/ui/timeline";
+import { GrainientImagesSection } from "@/components/ui/grainient-images-section";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function AboutView() {
@@ -19,7 +21,7 @@ export function AboutView() {
         description={t.about.desc}
       />
 
-      {/* Story & Scripture */}
+      {/* Story & Image */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="grid items-start gap-12 lg:grid-cols-12">
@@ -33,51 +35,43 @@ export function AboutView() {
             <p className="text-base leading-relaxed text-[var(--muted)]">
               {t.about.storyP2}
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--foreground)]">
+            <div className="inline-flex items-center gap-2 text-sm font-medium text-[var(--foreground)]">
               <MapPin className="h-4 w-4 text-[var(--accent-dark)]" />
               <span>{t.about.servingBadge}</span>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-white/20 bg-[var(--navy)]/92 p-8 text-white shadow-lg backdrop-blur-xl lg:col-span-5">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#ffeeb3]">
-              <BookOpen className="h-4 w-4" />
-              <span>{t.about.anchorLabel}</span>
-            </div>
-            <blockquote className="mt-4 font-serif text-2xl italic leading-relaxed">
-              “{t.ministry.scriptureText}”
-            </blockquote>
-            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#ffeeb3]">
-              — {t.ministry.scriptureRef}
-            </p>
+          <div className="overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-md lg:col-span-5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/about-ministry.jpg"
+              alt={t.ministry.name}
+              className="h-72 w-full object-cover object-[50%_25%] sm:h-80 lg:h-96"
+            />
           </div>
         </div>
         </ScrollReveal>
       </section>
 
-      {/* Core Values */}
-      <section className="border-y border-white/60 bg-white/45 py-16 backdrop-blur-md sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow={t.about.beliefsEyebrow}
-            title={t.about.beliefsTitle}
-          />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2">
-            {t.beliefs.map((belief, idx) => (
-              <ScrollReveal key={belief.title} delay={idx * 90}>
-                <div className="h-full rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6">
-                  <h3 className="font-serif text-2xl font-semibold text-[var(--foreground)]">
-                    {belief.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
-                    {belief.description}
-                  </p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Grainient Images 3D Zoom Section */}
+      <GrainientImagesSection
+        title={t.about.servingBadge}
+        titleLine2={t.ministry.name}
+        className="w-full"
+      />
+
+      {/* Core Values — Horizontal Scroll Timeline */}
+      <Timeline
+        title={t.about.beliefsTitle}
+        periodLabel={t.about.beliefsEyebrow}
+        items={t.beliefs}
+        imageUrl="/gallery/09.jpg"
+        imageAlt={t.ministry.name}
+        backgroundColor="#ffffff"
+        textColor="#0d0d0d"
+        mutedTextColor="#615d59"
+        activeColor="#0075de"
+      />
 
       {/* Leadership */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">

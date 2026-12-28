@@ -24,16 +24,31 @@ export function BlockRoot({
   return (
     <Tag
       className={cn(
-        "@container w-full border-t border-[var(--k-line)]",
+        "@container relative w-full overflow-hidden border-t border-[var(--k-line)]",
         tone === "sunken"
-          ? "bg-[var(--navy)]/95 text-[#fff8de] backdrop-blur-xl"
+          ? "bg-black text-white"
           : "bg-[var(--surface)] text-[var(--foreground)]",
         className
       )}
     >
+      {tone === "sunken" && (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/footer-bg.jpg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/75 via-black/65 to-black/85"
+          />
+        </>
+      )}
       <div
         className={cn(
-          "mx-auto max-w-7xl px-4 py-[clamp(48px,7cqi,80px)] sm:px-6 lg:px-8",
+          "relative z-10 mx-auto max-w-7xl px-4 py-[clamp(48px,7cqi,80px)] sm:px-6 lg:px-8",
           innerClassName
         )}
       >

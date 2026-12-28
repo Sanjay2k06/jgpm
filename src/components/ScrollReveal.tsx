@@ -42,9 +42,14 @@ export function ScrollReveal({
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={{
+        transitionDelay: `${delay}ms`,
+        animationDelay: `${delay}ms`,
+      }}
       className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+        visible
+          ? "translate-y-0 opacity-100 notion-scroll-reveal-active"
+          : "translate-y-6 opacity-0 text-[#615d59]"
       } ${className}`}
     >
       {children}

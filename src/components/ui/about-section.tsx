@@ -49,7 +49,7 @@ export default function AboutSection3() {
 
   return (
     <section
-      className="border-b border-[var(--border)] bg-[#fffdf7] px-4 py-12 sm:px-6 lg:px-10"
+      className="border-b border-[var(--border)] bg-[#f9f9f8] px-4 py-12 sm:px-6 lg:px-10"
       ref={heroRef}
     >
       <div className="mx-auto max-w-[1440px]">

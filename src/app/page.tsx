@@ -6,15 +6,13 @@ import {
   Clock,
   MapPin,
   Phone,
-  BookOpen,
-  PlayCircle,
-  Cross,
+  Mail,
 } from "lucide-react";
 import { FacebookIcon, YoutubeIcon } from "@/components/SocialIcons";
 import { MINISTRY_INFO } from "@/data/ministry";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import AboutSection3 from "@/components/ui/about-section";
+import { TeamSection } from "@/components/ui/team-section-1";
 import Timeline, { type Timeline02Item } from "@/components/ui/timeline-02";
 import ConditionGrid from "@/components/ui/conditiongrid";
 import { ZoomParallax } from "@/components/ui/zoom-parallax";
@@ -32,7 +30,7 @@ const PILLAR_IMAGES = [
 
 export default function HomePage() {
   const { t } = useLanguage();
-  const pillarLinks = ["/prayer", "/media", "/programs", "/contact"];
+  const pillarLinks = ["/prayer", "/programs", "/programs", "/contact"];
   const whatWeDoItems: Timeline02Item[] = t.pillars.map((pillar, idx) => ({
     year: `${pillar.schedule} • ${pillar.platform}`,
     badge: pillar.subtitle,
@@ -110,11 +108,46 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* About Section (AboutSection3) */}
-      <AboutSection3 />
+      {/* About / Team Section (TeamSection) */}
+      <TeamSection
+        eyebrow={t.home.aboutEyebrow}
+        title={t.home.aboutTitle}
+        description={`${t.home.aboutDesc} “${t.ministry.scriptureText}” — ${t.ministry.scriptureRef}.`}
+        registerLink="/prayer"
+        registerLabel={t.home.joinPrayerBtn}
+        logo={t.ministry.shortName}
+        websiteLabel={`${t.ministry.channelName} • ${t.ministry.location}`}
+        socialLinksMain={[
+          { icon: FacebookIcon, href: MINISTRY_INFO.facebookUrl, label: "Facebook" },
+          { icon: YoutubeIcon, href: MINISTRY_INFO.youtubeUrl, label: "YouTube" },
+          { icon: Phone, href: MINISTRY_INFO.phoneHref, label: "Phone" },
+          { icon: Mail, href: MINISTRY_INFO.emailHref, label: "Email" },
+        ]}
+        members={[
+          {
+            name: t.leaders[0]?.name ?? "Sis. Katherine Philip",
+            designation: t.leaders[0]?.role ?? "Ministry Leader & Speaker",
+            imageSrc: "/gallery/08.jpg",
+            href: "/about/katherine-philip",
+          },
+          {
+            name: t.leaders[1]?.name ?? "Siebert Philip",
+            designation:
+              t.leaders[1]?.role ?? "Ministry Leader & Broadcast Coordinator",
+            imageSrc: "/gallery/10.jpg",
+            href: "/about/siebert-philip",
+          },
+          {
+            name: t.ministry.channelName,
+            designation: `${t.ministry.dailyPrayerTime} • ${t.ministry.location}`,
+            imageSrc: "/images/about-ministry.jpg",
+            href: "/about",
+          },
+        ]}
+      />
 
       {/* What We Do Section (Timeline 02) */}
-      <section className="w-full bg-[#fffdf7] pt-14 pb-6">
+      <section className="w-full bg-white pt-14 pb-6">
         <div className="mx-auto mb-10 w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <SectionHeader
             eyebrow={t.home.whatWeDoEyebrow}
@@ -129,7 +162,7 @@ export default function HomePage() {
       </section>
 
       {/* Featured Media / Broadcasts (ConditionGrid) */}
-      <section className="border-t border-[var(--border)] bg-[#fffdf7] pt-14">
+      <section className="border-t border-[var(--border)] bg-[#f9f9f8] pt-14">
         <div className="mx-auto mb-10 w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <SectionHeader
             eyebrow={t.home.mediaEyebrow}
@@ -141,13 +174,6 @@ export default function HomePage() {
         <ConditionGrid />
 
         <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center justify-center gap-4 px-4 py-10 sm:px-6 lg:px-10">
-          <Link
-            href="/media"
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-6 py-3 text-sm font-semibold text-[var(--foreground)] transition-colors hover:border-black"
-          >
-            <span>{t.home.browseMediaBtn}</span>
-            <ArrowRight className="h-4 w-4" />
-          </Link>
           <a
             href={MINISTRY_INFO.youtubeUrl}
             target="_blank"
@@ -161,7 +187,7 @@ export default function HomePage() {
       </section>
 
       {/* Gallery Section (ZoomParallax) */}
-      <section className="border-t border-[var(--border)] bg-[#fffdf7] pt-16">
+      <section className="border-t border-[var(--border)] bg-white pt-16">
         <div className="mx-auto mb-10 w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <ScrollReveal className="max-w-3xl text-left">
@@ -186,7 +212,7 @@ export default function HomePage() {
       </section>
 
       {/* Connect CTA — Video Scroll Hero with /gallery/48.jpg */}
-      <section className="w-full border-t border-[var(--border)] bg-[#fffdf7]">
+      <section className="w-full border-t border-[var(--border)] bg-white">
         <VideoScrollHero
           posterImage="/gallery/48.jpg"
           eyebrow={t.home.ctaEyebrow}

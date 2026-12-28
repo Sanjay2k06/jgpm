@@ -3,9 +3,12 @@
 import { useEffect, useState } from "react";
 
 const HERO_IMAGES = [
-  "/hero/01.jpg",
-  "/hero/02.jpg",
-  "/hero/03.jpg",
+  "/gallery/02.jpg",
+  "/gallery/16.jpg",
+  "/gallery/30.jpg",
+  "/gallery/38.jpg",
+  "/gallery/43.jpg",
+  "/gallery/45.jpg",
 ];
 
 export function HeroBackdrop() {
@@ -14,7 +17,7 @@ export function HeroBackdrop() {
   useEffect(() => {
     const id = window.setInterval(() => {
       setActive((prev) => (prev + 1) % HERO_IMAGES.length);
-    }, 4500);
+    }, 4000);
     return () => window.clearInterval(id);
   }, []);
 
@@ -27,6 +30,9 @@ export function HeroBackdrop() {
           src={src}
           alt=""
           aria-hidden="true"
+          loading={index === 0 ? "eager" : "lazy"}
+          decoding="async"
+          fetchPriority={index === 0 ? "high" : "auto"}
           className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_20%] transition-opacity duration-1000 ease-in-out ${
             index === active ? "opacity-100" : "opacity-0"
           }`}

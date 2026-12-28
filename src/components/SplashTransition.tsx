@@ -29,18 +29,18 @@ export function SplashTransition({ children }: { children: ReactNode }) {
     t.splash[pathname as keyof typeof t.splash] ?? t.splash["/"]
   );
 
-  // Main initial splash: full ministry name -> fast left-to-right push into Home
+  // Main initial splash: 1s hold -> smooth left-to-right push into Home
   useEffect(() => {
     if (hasCompletedInitial.current) return;
 
     const pushTimer = window.setTimeout(() => {
       setPhase("initial-push");
-    }, 750);
+    }, 1000);
 
     const doneTimer = window.setTimeout(() => {
       hasCompletedInitial.current = true;
       setPhase("idle");
-    }, 1450);
+    }, 1650);
 
     return () => {
       window.clearTimeout(pushTimer);
@@ -67,11 +67,11 @@ export function SplashTransition({ children }: { children: ReactNode }) {
 
     const exitTimer = window.setTimeout(() => {
       setPhase("route-exit");
-    }, 480);
+    }, 1000);
 
     const idleTimer = window.setTimeout(() => {
       setPhase("idle");
-    }, 980);
+    }, 1450);
 
     return () => {
       window.clearTimeout(holdTimer);
@@ -86,36 +86,34 @@ export function SplashTransition({ children }: { children: ReactNode }) {
 
   return (
     <>
-      {/* Main Initial Splash (Smooth Left-to-Right Push) */}
+      {/* Main Initial Splash: Full-Bleed Splash Image (3s) */}
       {showInitial && (
         <div
           aria-live="polite"
-          className={`bloom-field-gradient fixed inset-0 z-[100] flex flex-col items-center justify-center px-6 text-center italic transition-transform duration-650 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          aria-label={t.ministry.name}
+          className={`fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-black transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             phase === "initial-push" ? "translate-x-full" : "translate-x-0"
           }`}
         >
-          <div className="max-w-3xl px-4 py-6">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-black text-white">
-              <Cross className="h-6 w-6" />
-            </div>
-            <h1 className="mt-6 font-serif text-4xl font-semibold italic tracking-tight text-[var(--navy)] sm:text-6xl">
-              {t.ministry.name}
-            </h1>
-            <p className="mt-4 font-serif text-xl italic text-[var(--muted)] sm:text-2xl">
-              “{t.ministry.scriptureText}”
-            </p>
-            <p className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-dark)]">
-              {t.ministry.scriptureRef}
-            </p>
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/splash-hero.jpg"
+            alt={t.ministry.name}
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-transform duration-1000 ease-out ${
+              phase === "initial-push" ? "scale-105" : "scale-100"
+            }`}
+          />
         </div>
       )}
 
-      {/* Route Navigation Splash (Smooth Top-to-Bottom Sweep) */}
+      {/* Route Navigation Splash (Smooth Top-to-Bottom Sweep with Splash Image) */}
       {showRoute && (
         <div
           aria-live="polite"
-          className={`bloom-field-gradient fixed inset-0 z-[95] flex flex-col items-center justify-center px-6 text-center italic transition-transform duration-450 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`fixed inset-0 z-[95] flex flex-col items-center justify-center overflow-hidden bg-black px-6 text-center italic transition-transform duration-450 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             phase === "route-enter"
               ? "-translate-y-full"
               : phase === "route-hold"
@@ -123,17 +121,27 @@ export function SplashTransition({ children }: { children: ReactNode }) {
                 : "translate-y-full"
           }`}
         >
-          <div className="max-w-xl px-4 py-6">
-            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-black text-white">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/splash-hero.jpg"
+            alt={activeMeta.title}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-black/45"
+          />
+          <div className="relative z-10 max-w-xl px-4 py-6">
+            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm">
               <Cross className="h-5 w-5" />
             </div>
-            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.22em] text-[var(--accent-dark)]">
+            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.22em] text-white/85">
               {activeMeta.eyebrow}
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold italic text-[var(--navy)] sm:text-5xl">
+            <h2 className="mt-2 font-serif text-3xl font-semibold italic text-white drop-shadow-md sm:text-5xl">
               {activeMeta.title}
             </h2>
-            <p className="mt-2 text-sm font-medium italic text-[var(--muted)]">
+            <p className="mt-2 text-sm font-medium italic text-white/85">
               {activeMeta.subtitle}
             </p>
           </div>
@@ -144,9 +152,9 @@ export function SplashTransition({ children }: { children: ReactNode }) {
       <div
         className={`flex min-h-full flex-1 flex-col ${
           phase === "initial-hold"
-            ? "-translate-x-full opacity-0 transition-all duration-650 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            ? "-translate-x-full opacity-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
             : phase === "initial-push"
-              ? "translate-x-0 opacity-100 transition-all duration-650 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              ? "translate-x-0 opacity-100 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
               : "opacity-100"
         }`}
       >

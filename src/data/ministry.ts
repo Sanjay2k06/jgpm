@@ -54,7 +54,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Ministries", href: "/ministries" },
-  { label: "Media", href: "/media" },
   { label: "Gallery", href: "/gallery" },
   { label: "Prayer & Schedule", href: "/prayer" },
   { label: "Contact", href: "/contact" },

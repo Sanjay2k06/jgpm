@@ -3,15 +3,12 @@
 import { PageHero } from "@/components/PageHero";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { PaperPlane } from "@/components/ui/paper-plane";
-import { Timeline, type TimelineItem } from "@/components/ui/timeline-01";
 import {
   CircularTestimonials,
   type Testimonial,
 } from "@/components/ui/circular-testimonials";
 import { SectionHeader } from "@/components/SectionHeader";
 import { useLanguage } from "@/context/LanguageContext";
-
-const SCHEDULE_IMAGES = ["/gallery/08.jpg", "/gallery/06.jpg", "/gallery/10.jpg"];
 
 export function PrayerView() {
   const { t, lang } = useLanguage();
@@ -108,17 +105,6 @@ export function PrayerView() {
             },
           ];
 
-  const scheduleTimelineItems: TimelineItem[] = t.scheduleItems.map(
-    (item, idx) => ({
-      title: item.title,
-      description: item.notes,
-      date: item.day,
-      channel: item.channel,
-      time: item.time,
-      image: SCHEDULE_IMAGES[idx] ?? SCHEDULE_IMAGES[0],
-    })
-  );
-
   return (
     <div>
       <PageHero
@@ -128,47 +114,31 @@ export function PrayerView() {
       />
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        {/* Ministry Schedule (Timeline) + Prayer Request Form (PaperPlane) */}
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-stretch">
-          <div className="lg:col-span-5">
-            <ScrollReveal>
-              <h3 className="font-serif text-3xl font-semibold text-[var(--foreground)]">
-                {t.prayer.scheduleHeading}
-              </h3>
-              <p className="mt-1 text-sm text-[var(--muted)]">
-                {t.prayer.scheduleSub}
-              </p>
-            </ScrollReveal>
-            <div className="mt-8">
-              <Timeline items={scheduleTimelineItems} />
-            </div>
+        {/* Full-Width Share a Prayer Request Section */}
+        <ScrollReveal className="w-full">
+          <div className="mb-8 text-center">
+            <h3 className="font-serif text-3xl font-semibold text-[var(--foreground)] sm:text-4xl">
+              {t.prayer.formTitle}
+            </h3>
+            <p className="mt-2 text-sm text-[var(--muted)] sm:text-base">
+              {t.prayer.formSub}
+            </p>
           </div>
-
-          <ScrollReveal delay={120} className="flex flex-col lg:col-span-7">
-            <div className="mb-6 text-center lg:text-left">
-              <h3 className="font-serif text-3xl font-semibold text-[var(--foreground)]">
-                {t.prayer.formTitle}
-              </h3>
-              <p className="mt-1 text-sm text-[var(--muted)]">
-                {t.prayer.formSub}
-              </p>
-            </div>
-            <PaperPlane
-              className="flex-1"
-              to={t.ministry.shortName}
-              placeholder={t.prayer.messagePlaceholder}
-              sentTitle={
-                lang === "ta"
-                  ? "உங்கள் ஜெப விண்ணப்பம் அனுப்பப்பட்டது"
-                  : lang === "hi"
-                    ? "आपका प्रार्थना निवेदन भेज दिया गया है"
-                    : "Your prayer request is in the air"
-              }
-              accent="#0a0a0a"
-              watermark={false}
-            />
-          </ScrollReveal>
-        </div>
+          <PaperPlane
+            className="w-full"
+            to={t.ministry.shortName}
+            placeholder={t.prayer.messagePlaceholder}
+            sentTitle={
+              lang === "ta"
+                ? "உங்கள் ஜெப விண்ணப்பம் அனுப்பப்பட்டது"
+                : lang === "hi"
+                  ? "आपका प्रार्थना निवेदन भेज दिया गया है"
+                  : "Your prayer request is in the air"
+            }
+            accent="#0a0a0a"
+            watermark={false}
+          />
+        </ScrollReveal>
       </section>
 
       {/* Circular Testimonials Section */}

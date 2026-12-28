@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -40,8 +40,8 @@ const defaultItems: Timeline02Item[] = [
       "Streaming Christ-centered sermons, worship series, and motivational devotionals from Chennai to homes worldwide.",
     image: "/gallery/10.jpg",
     badge: "YouTube Broadcasts & Worship",
-    link: "/media",
-    linkLabel: "Browse Media",
+    link: "/programs",
+    linkLabel: "View Programs",
   },
   {
     year: "1st of Every Month • YouTube & Facebook",
@@ -71,9 +71,32 @@ export const Timeline = ({
 }: TimelineProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
+  const containerRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
   const count = items.length;
   const activeItem = items[activeIndex] ?? items[0];
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "center center"],
+  });
+  const horizontalRevealX = useTransform(scrollYProgress, [0, 1], [64, 0]);
+  const horizontalRevealOpacity = useTransform(scrollYProgress, [0, 0.6], [0.25, 1]);
+
+  useEffect(() => {
+    if (count <= 1) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const id = window.setInterval(() => {
+      setDirection(1);
+      setActiveIndex((prev) => (prev + 1) % count);
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, [count]);
 
   if (!activeItem || count === 0) return null;
 
@@ -103,13 +126,11 @@ export const Timeline = ({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 28, filter: "blur(6px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+      ref={containerRef}
+      style={{ x: horizontalRevealX, opacity: horizontalRevealOpacity }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className={cn("w-full touch-pan-y select-none", className)}
+      className={cn("w-full overflow-x-clip touch-pan-y select-none", className)}
     >
       <div className="w-full overflow-hidden">
         <AnimatePresence mode="wait" custom={direction}>
@@ -188,6 +209,8 @@ export const Timeline = ({
                 <img
                   src={activeItem.image}
                   alt={activeItem.title}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-top"
                   draggable={false}
                 />

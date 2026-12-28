@@ -1,20 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fffdf7;
-  --foreground: #0a0a0a;
-  --muted: #525252;
-  --surface: #fffdf7;
-  --surface-solid: #fffdf7;
-  --surface-alt: #f7f4ec;
-  --border: #e7e2d6;
-  --accent: #111111;
-  --accent-dark: #000000;
-  --rose: #f7f4ec;
-  --sky: #ece7da;
-  --haze: #fffdf7;
-  --cream: #fffdf7;
-  --navy: #0a0a0a;
+  --background: #ffffff;
+  --foreground: #0d0d0d;
+  --card: #ffffff;
+  --card-foreground: #0d0d0d;
+  --popover: #ffffff;
+  --popover-foreground: #0d0d0d;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #f9f9f8;
+  --secondary-foreground: #0d0d0d;
+  --muted: #615d59;
+  --muted-foreground: #615d59;
+  --surface: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-alt: #f9f9f8;
+  --surface-blue: #e6f3fe;
+  --surface-blue-soft: #f2f9ff;
+  --surface-rose-soft: #fef3f1;
+  --border: #e6e5e3;
+  --input: #f3f3f3;
+  --ring: #000000;
+  --accent: #0075de;
+  --accent-dark: #0075de;
+  --accent-2: #6da9de;
+  --accent-3: #097fe8;
+  --accent-4: #ffb110;
+  --secondary-pill: #dfdcd9;
+  --rose: #fef3f1;
+  --sky: #e6f3fe;
+  --haze: #f2f9ff;
+  --cream: #f9f9f8;
+  --navy: #0d0d0d;
+  --radius: 12px;
   --font-plus-jakarta: "Plus Jakarta Sans", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-cormorant: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", Times, serif;
 }
@@ -38,14 +57,33 @@ html {
 }
 
 .bloom-field-gradient {
-  background-color: #fffdf7;
+  background-color: #ffffff;
   background-image:
-    radial-gradient(circle at 20% 20%, rgba(247, 244, 236, 0.9) 0%, rgba(255, 253, 247, 0) 55%),
-    radial-gradient(circle at 80% 80%, rgba(247, 244, 236, 0.8) 0%, rgba(255, 253, 247, 0) 55%);
+    radial-gradient(circle at 20% 20%, rgba(230, 243, 254, 0.55) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(circle at 80% 80%, rgba(249, 249, 248, 0.9) 0%, rgba(255, 255, 255, 0) 55%);
+}
+
+@keyframes notion-color-reveal {
+  0% {
+    color: #615d59;
+    filter: blur(4px);
+  }
+  45% {
+    color: #0075de;
+    filter: blur(0px);
+  }
+  100% {
+    color: inherit;
+    filter: blur(0px);
+  }
+}
+
+.notion-scroll-reveal-active {
+  animation: notion-color-reveal 950ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 body {
-  background-color: #fffdf7;
+  background-color: #ffffff;
   color: var(--foreground);
   font-family: var(--font-sans);
 }
