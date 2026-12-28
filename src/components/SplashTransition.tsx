@@ -29,18 +29,18 @@ export function SplashTransition({ children }: { children: ReactNode }) {
     t.splash[pathname as keyof typeof t.splash] ?? t.splash["/"]
   );
 
-  // Main initial splash: 1s hold -> smooth left-to-right push into Home
+  // Main initial splash: 2s hold -> smooth left-to-right push into Home
   useEffect(() => {
     if (hasCompletedInitial.current) return;
 
     const pushTimer = window.setTimeout(() => {
       setPhase("initial-push");
-    }, 1000);
+    }, 2000);
 
     const doneTimer = window.setTimeout(() => {
       hasCompletedInitial.current = true;
       setPhase("idle");
-    }, 1650);
+    }, 2700);
 
     return () => {
       window.clearTimeout(pushTimer);
@@ -67,11 +67,11 @@ export function SplashTransition({ children }: { children: ReactNode }) {
 
     const exitTimer = window.setTimeout(() => {
       setPhase("route-exit");
-    }, 1000);
+    }, 2000);
 
     const idleTimer = window.setTimeout(() => {
       setPhase("idle");
-    }, 1450);
+    }, 2500);
 
     return () => {
       window.clearTimeout(holdTimer);
@@ -95,6 +95,19 @@ export function SplashTransition({ children }: { children: ReactNode }) {
             phase === "initial-push" ? "translate-x-full" : "translate-x-0"
           }`}
         >
+          {/* Mobile Portrait Splash Image */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/splash-mobile.jpg"
+            alt={t.ministry.name}
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
+            className={`pointer-events-none absolute inset-0 block h-full w-full object-contain object-center transition-transform duration-1000 ease-out md:hidden ${
+              phase === "initial-push" ? "scale-105" : "scale-100"
+            }`}
+          />
+          {/* Desktop / Tablet Landscape Splash Image */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/splash-hero.jpg"
@@ -102,7 +115,7 @@ export function SplashTransition({ children }: { children: ReactNode }) {
             loading="eager"
             decoding="sync"
             fetchPriority="high"
-            className={`pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-transform duration-1000 ease-out ${
+            className={`pointer-events-none absolute inset-0 hidden h-full w-full object-contain object-center transition-transform duration-1000 ease-out md:block ${
               phase === "initial-push" ? "scale-105" : "scale-100"
             }`}
           />
@@ -121,11 +134,19 @@ export function SplashTransition({ children }: { children: ReactNode }) {
                 : "translate-y-full"
           }`}
         >
+          {/* Mobile Portrait Route Splash Image */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/splash-mobile.jpg"
+            alt={activeMeta.title}
+            className="pointer-events-none absolute inset-0 block h-full w-full object-contain object-center md:hidden"
+          />
+          {/* Desktop / Tablet Landscape Route Splash Image */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/splash-hero.jpg"
             alt={activeMeta.title}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+            className="pointer-events-none absolute inset-0 hidden h-full w-full object-contain object-center md:block"
           />
           <div
             aria-hidden="true"
