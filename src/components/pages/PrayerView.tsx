@@ -129,7 +129,7 @@ export function PrayerView() {
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         {/* Ministry Schedule (Timeline) + Prayer Request Form (PaperPlane) */}
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-stretch">
           <div className="lg:col-span-5">
             <ScrollReveal>
               <h3 className="font-serif text-3xl font-semibold text-[var(--foreground)]">
@@ -144,9 +144,9 @@ export function PrayerView() {
             </div>
           </div>
 
-          <ScrollReveal delay={120} className="lg:col-span-7">
+          <ScrollReveal delay={120} className="flex flex-col lg:col-span-7">
             <div className="mb-6 text-center lg:text-left">
-              <h3 className="font-serif text-2xl font-semibold text-[var(--foreground)]">
+              <h3 className="font-serif text-3xl font-semibold text-[var(--foreground)]">
                 {t.prayer.formTitle}
               </h3>
               <p className="mt-1 text-sm text-[var(--muted)]">
@@ -154,6 +154,7 @@ export function PrayerView() {
               </p>
             </div>
             <PaperPlane
+              className="flex-1"
               to={t.ministry.shortName}
               placeholder={t.prayer.messagePlaceholder}
               sentTitle={

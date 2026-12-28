@@ -143,10 +143,10 @@ export default function AboutSection3() {
               </defs>
               <image
                 clipPath="url(#clip-inverted)"
-                preserveAspectRatio="xMidYMid slice"
+                preserveAspectRatio="xMidYMin slice"
                 width="100%"
                 height="100%"
-                xlinkHref="/gallery/09.jpg"
+                xlinkHref="/gallery/17.jpg"
               />
             </svg>
           </TimelineContent>

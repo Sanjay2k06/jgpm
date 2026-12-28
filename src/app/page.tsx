@@ -124,18 +124,8 @@ export default function HomePage() {
           />
         </div>
 
-        <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
+        <div className="mx-auto w-full max-w-[1600px] px-4 pb-12 sm:px-6 lg:px-10">
           <Timeline items={whatWeDoItems} />
-        </div>
-
-        <div className="py-10 text-center">
-          <Link
-            href="/programs"
-            className="inline-flex items-center gap-2.5 text-lg font-semibold text-[var(--navy)] underline decoration-[var(--accent)] decoration-2 underline-offset-6 hover:text-[var(--accent-dark)] sm:text-xl"
-          >
-            <span>{t.home.viewAllPrograms}</span>
-            <ArrowRight className="h-5 w-5" />
-          </Link>
         </div>
       </section>
 
