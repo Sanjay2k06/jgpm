@@ -74,7 +74,6 @@ export function Footer() {
       ]}
       newsletter={{
         label: newsletterLabel,
-        note: newsletterNote,
       }}
       legal={
         <span>

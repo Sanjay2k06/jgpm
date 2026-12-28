@@ -1,5 +1,10 @@
+"use client";
+
 import type { ReactNode } from "react";
-import { SectionHeader } from "@/components/SectionHeader";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
+import { useLanguage } from "@/context/LanguageContext";
 
 interface PageHeroProps {
   eyebrow: string;
@@ -8,42 +13,55 @@ interface PageHeroProps {
   children?: ReactNode;
 }
 
-export function PageHero({ eyebrow, title, description, children }: PageHeroProps) {
-  return (
-    <section className="relative overflow-hidden bg-black py-24 sm:py-32">
-      {/* Full-Clarity Background Photo */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/images/ministry-hero.jpg"
-        alt="Sis. Katherine Philip and Siebert Philip ministering"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_20%]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/25"
-      />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 [text-shadow:0_2px_12px_rgba(0,0,0,0.5)]">
-        <SectionHeader
-          dark
-          eyebrow={eyebrow}
-          title={title}
-          description={description}
-        />
-        {children}
-      </div>
+export function PageHero({
+  eyebrow,
+  title,
+  description,
+  children,
+}: PageHeroProps) {
+  const { t } = useLanguage();
 
-      {/* Bottom Curved White Wave Divider */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 72"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute right-0 bottom-0 left-0 z-10 h-8 w-full text-[#fffdf7] sm:h-12"
-      >
-        <path
-          fill="currentColor"
-          d="M0,36 C360,72 1080,0 1440,36 L1440,72 L0,72 Z"
-        />
-      </svg>
+  return (
+    <section className="w-full bg-[#fffdf7] pt-24 pb-6 sm:pt-28 sm:pb-10">
+      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
+        <div className="max-w-4xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#5c574f]">
+            {eyebrow}
+          </p>
+          <h1 className="font-serif text-4xl font-bold uppercase leading-[0.98] tracking-tight text-[#0a0a0a] [text-wrap:balance] sm:text-5xl lg:text-6xl">
+            {title}
+          </h1>
+        </div>
+
+        <div className="mt-6 flex flex-col gap-5 sm:mt-8 sm:flex-row sm:items-end sm:justify-between">
+          {description ? (
+            <p className="max-w-xl text-sm leading-relaxed text-[#5c574f] sm:text-base">
+              {description}
+            </p>
+          ) : (
+            <div />
+          )}
+
+          {children ? (
+            <div className="shrink-0">{children}</div>
+          ) : (
+            <Link
+              href="/prayer"
+              className="group inline-flex w-fit shrink-0 items-center gap-3 rounded-full bg-[#0a0a0a] py-2 pr-2 pl-5 text-xs font-semibold uppercase tracking-[0.14em] text-[#fffdf7] shadow-sm transition-colors hover:bg-neutral-800 sm:text-sm"
+            >
+              <span>{t.home.joinPrayerBtn}</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 transition-transform group-hover:translate-x-0.5">
+                <ArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
+          )}
+        </div>
+
+        {/* Rounded Full-Width Hero Photo Showcase */}
+        <div className="relative mt-8 h-[280px] w-full overflow-hidden rounded-3xl bg-neutral-200 shadow-sm sm:mt-10 sm:h-[400px] lg:h-[480px]">
+          <HeroBackdrop />
+        </div>
+      </div>
     </section>
   );
 }

@@ -14,115 +14,53 @@ import { FacebookIcon, YoutubeIcon } from "@/components/SocialIcons";
 import { MINISTRY_INFO } from "@/data/ministry";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ScrollReveal } from "@/components/ScrollReveal";
-import { AboutBento } from "@/components/ui/about-bento";
-import { FeatureSteps } from "@/components/ui/feature-section";
+import AboutSection3 from "@/components/ui/about-section";
+import CircularSplitRoll, {
+  type CircularSplitRollItem,
+} from "@/components/ui/circular-split-roll";
 import ConditionGrid from "@/components/ui/conditiongrid";
-import { FlipGallery, type FlipItem } from "@/components/ui/flip-gallery";
+import { ZoomParallax } from "@/components/ui/zoom-parallax";
+import { Hero12 } from "@/components/ui/hero-12";
+import { VideoScrollHero } from "@/components/ui/video-scroll-hero";
+import { ZOOM_PARALLAX_IMAGES } from "@/data/gallery";
 import { useLanguage } from "@/context/LanguageContext";
 
 const PILLAR_IMAGES = [
-  "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=80",
-];
-
-const FLIP_GALLERY_SRCS = [
-  "https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1519834785169-98be25ec3f84?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&q=80",
-  "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=80",
+  "/gallery/08.jpg",
+  "/gallery/10.jpg",
+  "/gallery/06.jpg",
+  "/gallery/09.jpg",
 ];
 
 export default function HomePage() {
   const { t } = useLanguage();
-  const features = t.pillars.map((pillar, idx) => ({
-    step: pillar.subtitle,
-    title: pillar.title,
-    content: `${pillar.description} (${pillar.schedule} • ${pillar.platform})`,
-    image: PILLAR_IMAGES[idx] ?? PILLAR_IMAGES[0],
-  }));
-
-  const flipItems: FlipItem[] = FLIP_GALLERY_SRCS.map((src, idx) => ({
-    src,
-    alt: t.gallery.photos[idx]?.title ?? "Ministry moment",
-    title: t.gallery.photos[idx]?.title ?? "Ministry Fellowship",
-    note: t.gallery.photos[idx]?.caption,
-  }));
+  const splitRollItems: CircularSplitRollItem[] = t.pillars.map(
+    (pillar, idx) => ({
+      id: idx,
+      title: pillar.title,
+      subtitle: `${pillar.schedule} • ${pillar.platform}`,
+      image: PILLAR_IMAGES[idx] ?? PILLAR_IMAGES[0],
+      alt: pillar.title,
+    })
+  );
 
   return (
     <div>
-      {/* Hero Section (Reference Layout: Full-bleed Photo + Left Content + Curved Wave) */}
-      <section className="relative flex min-h-[82vh] items-center overflow-hidden bg-black text-white">
-        {/* Full-Clarity Background Photo */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/ministry-hero.jpg"
-          alt="Sis. Katherine Philip and Siebert Philip leading worship"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_20%]"
-        />
-        {/* Left-to-right dark gradient scrim so text is crisp while photo stays clear */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/15"
-        />
-
-        <div className="relative z-10 mx-auto w-full max-w-[1600px] px-4 py-24 sm:px-6 lg:px-10">
-          <div className="max-w-2xl [text-shadow:0_2px_14px_rgba(0,0,0,0.55)]">
-            <h1 className="font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-white sm:text-6xl">
-              {t.ministry.name}
-            </h1>
-
-            <p className="mt-4 font-serif text-xl italic leading-snug text-white/95 sm:text-2xl">
-              “{t.ministry.scriptureText}”
-            </p>
-
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-              {t.home.heroDesc}
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                href="/programs"
-                className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3.5 text-sm font-semibold text-white shadow-md ring-1 ring-white/25 transition-colors hover:bg-neutral-800"
-              >
-                <span>{t.nav.programs}</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/prayer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#fffdf7] px-6 py-3.5 text-sm font-semibold text-black shadow-md transition-colors hover:bg-neutral-100"
-              >
-                <Clock className="h-4 w-4" />
-                <span>{t.home.joinPrayerBtn}</span>
-              </Link>
-            </div>
-
-            <div className="mt-10 space-y-1 text-xs text-white/80 sm:text-sm">
-              <p className="font-medium text-white">
-                {t.home.prayerCardTitle} • {t.ministry.scriptureRef}
-              </p>
-              <p>
-                {t.ministry.dailyPrayerTime} | {t.ministry.dailyPrayerPlatform}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom Curved White Wave Divider */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1440 72"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute right-0 bottom-0 left-0 z-10 h-10 w-full text-[#fffdf7] sm:h-14"
-        >
-          <path
-            fill="currentColor"
-            d="M0,36 C360,72 1080,0 1440,36 L1440,72 L0,72 Z"
-          />
-        </svg>
-      </section>
+      {/* Hero Section (Hero12) */}
+      <Hero12
+        title={t.ministry.name}
+        established={t.ministry.scriptureRef}
+        description={`${t.home.prayerCardTitle} • ${t.ministry.dailyPrayerTime} • ${t.ministry.dailyPrayerPlatform}`}
+        useSlideshow
+        animation="subtle"
+        variant="standard"
+        primaryCTA={{
+          ctaEnabled: true,
+          text: t.home.joinPrayerBtn,
+          link: "/prayer",
+          size: "default",
+        }}
+      />
 
       {/* Quick Info Strip */}
       <section className="border-y border-white/60 bg-white/60 backdrop-blur-md">
@@ -173,20 +111,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* About Section (AboutBento) */}
-      <AboutBento />
+      {/* About Section (AboutSection3) */}
+      <AboutSection3 />
 
-      {/* What We Do Section (FeatureSteps) */}
-      <section className="w-full py-4">
-        <FeatureSteps
-          features={features}
-          eyebrow={t.home.whatWeDoEyebrow}
-          title={t.home.whatWeDoTitle}
-          description={t.home.whatWeDoDesc}
-          autoPlayInterval={4000}
-          imageHeight="h-[380px] md:h-[480px]"
+      {/* What We Do Section (Circular Split Roll) */}
+      <section className="w-full bg-[#fffdf7] pt-14">
+        <div className="mx-auto mb-10 w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
+          <SectionHeader
+            eyebrow={t.home.whatWeDoEyebrow}
+            title={t.home.whatWeDoTitle}
+            description={t.home.whatWeDoDesc}
+          />
+        </div>
+
+        <CircularSplitRoll
+          items={splitRollItems}
+          radius={240}
+          cardSize={340}
+          sectionHeight={75}
+          textSideScale={0.68}
+          textSideOpacity={0.18}
+          background="#fffdf7"
+          titleColor="#0a0a0a"
         />
-        <div className="pb-10 text-center">
+
+        <div className="py-10 text-center">
           <Link
             href="/programs"
             className="inline-flex items-center gap-2.5 text-lg font-semibold text-[var(--navy)] underline decoration-[var(--accent)] decoration-2 underline-offset-6 hover:text-[var(--accent-dark)] sm:text-xl"
@@ -229,15 +178,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Gallery Preview Section (FlipGallery - 3s Auto-Advance) */}
-      <section className="border-t border-[var(--border)] bg-[#fffdf7] py-16">
-        <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <SectionHeader
-              align="left"
-              eyebrow={t.nav.gallery}
-              title={t.splash["/gallery"].title}
-            />
+      {/* Gallery Section (ZoomParallax) */}
+      <section className="border-t border-[var(--border)] bg-[#fffdf7] pt-16">
+        <div className="mx-auto mb-10 w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <ScrollReveal className="max-w-3xl text-left">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--accent-dark)]">
+                {t.nav.gallery}
+              </p>
+              <h2 className="mt-2 font-serif text-4xl font-semibold tracking-tight text-[var(--foreground)] sm:text-5xl lg:text-6xl">
+                {t.splash["/gallery"].title}
+              </h2>
+            </ScrollReveal>
             <Link
               href="/gallery"
               className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-semibold text-[#fffdf7] transition-colors hover:bg-neutral-800"
@@ -246,28 +198,24 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-
-          <FlipGallery items={flipItems} interval={3} duration={0.85} />
         </div>
+
+        <ZoomParallax images={ZOOM_PARALLAX_IMAGES} />
       </section>
 
-      {/* Connect CTA */}
-      <section className="mx-auto w-full max-w-[1600px] px-4 pb-20 sm:px-6 lg:px-10">
-        <ScrollReveal>
-          <div className="rounded-3xl border border-white/20 bg-[var(--navy)]/92 px-6 py-12 text-white shadow-lg backdrop-blur-xl sm:px-12 lg:flex lg:items-center lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ffeeb3]">
-              {t.home.ctaEyebrow}
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold sm:text-4xl">
-              {t.home.ctaTitle}
-            </h2>
-            <p className="mt-3 text-base text-slate-300">{t.home.ctaDesc}</p>
-          </div>
-          <div className="mt-8 flex flex-wrap gap-3 lg:mt-0 lg:shrink-0">
+      {/* Connect CTA — Video Scroll Hero with /gallery/48.jpg */}
+      <section className="w-full border-t border-[var(--border)] bg-[#fffdf7]">
+        <VideoScrollHero
+          posterImage="/gallery/48.jpg"
+          eyebrow={t.home.ctaEyebrow}
+          title={t.home.ctaTitle}
+          description={t.home.ctaDesc}
+          startScale={0.42}
+        >
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Link
               href="/prayer"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-dark)]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#fffdf7] px-6 py-3 text-sm font-semibold text-[#0a0a0a] shadow-sm transition-colors hover:bg-[#ffeeb3] sm:px-7 sm:py-3.5"
             >
               <span>{t.home.submitPrayerBtn}</span>
               <ArrowRight className="h-4 w-4" />
@@ -276,14 +224,13 @@ export default function HomePage() {
               href={MINISTRY_INFO.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/20"
+              className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 px-6 py-3 text-sm font-semibold text-[#fffdf7] backdrop-blur-sm transition-colors hover:bg-white/20 sm:px-7 sm:py-3.5"
             >
-              <FacebookIcon className="h-4 w-4 text-[#ffeeb3]" />
+              <FacebookIcon className="h-4 w-4 text-[#fffdf7]" />
               <span>{t.home.followFbBtn}</span>
             </a>
           </div>
-        </div>
-        </ScrollReveal>
+        </VideoScrollHero>
       </section>
     </div>
   );

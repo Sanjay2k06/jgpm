@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookOpen, Clock, Radio } from "lucide-react";
 import { YoutubeIcon } from "@/components/SocialIcons";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { MINISTRY_INFO } from "@/data/ministry";
 import { useLanguage } from "@/context/LanguageContext";
@@ -69,12 +70,7 @@ export function LeaderDetailView({ leaderIndex }: { leaderIndex: 0 | 1 }) {
   return (
     <div>
       <section className="relative overflow-hidden bg-black py-24 sm:py-28">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/images/ministry-hero.jpg"
-          alt="Sis. Katherine Philip and Siebert Philip ministering"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[50%_20%]"
-        />
+        <HeroBackdrop />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/25"
