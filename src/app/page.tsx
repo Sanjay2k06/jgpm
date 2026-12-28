@@ -15,9 +15,7 @@ import { MINISTRY_INFO } from "@/data/ministry";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import AboutSection3 from "@/components/ui/about-section";
-import CircularSplitRoll, {
-  type CircularSplitRollItem,
-} from "@/components/ui/circular-split-roll";
+import Timeline, { type Timeline02Item } from "@/components/ui/timeline-02";
 import ConditionGrid from "@/components/ui/conditiongrid";
 import { ZoomParallax } from "@/components/ui/zoom-parallax";
 import { Hero12 } from "@/components/ui/hero-12";
@@ -34,15 +32,17 @@ const PILLAR_IMAGES = [
 
 export default function HomePage() {
   const { t } = useLanguage();
-  const splitRollItems: CircularSplitRollItem[] = t.pillars.map(
-    (pillar, idx) => ({
-      id: idx,
-      title: pillar.title,
-      subtitle: `${pillar.schedule} • ${pillar.platform}`,
-      image: PILLAR_IMAGES[idx] ?? PILLAR_IMAGES[0],
-      alt: pillar.title,
-    })
-  );
+  const pillarLinks = ["/prayer", "/media", "/programs", "/contact"];
+  const whatWeDoItems: Timeline02Item[] = t.pillars.map((pillar, idx) => ({
+    year: `${pillar.schedule} • ${pillar.platform}`,
+    label: `0${idx + 1}`,
+    badge: pillar.subtitle,
+    title: pillar.title,
+    description: pillar.description,
+    image: PILLAR_IMAGES[idx] ?? PILLAR_IMAGES[0],
+    link: pillarLinks[idx] ?? "/programs",
+    linkLabel: t.home.viewAllPrograms,
+  }));
 
   return (
     <div>
@@ -114,8 +114,8 @@ export default function HomePage() {
       {/* About Section (AboutSection3) */}
       <AboutSection3 />
 
-      {/* What We Do Section (Circular Split Roll) */}
-      <section className="w-full bg-[#fffdf7] pt-14">
+      {/* What We Do Section (Timeline 02) */}
+      <section className="w-full bg-[#fffdf7] pt-14 pb-6">
         <div className="mx-auto mb-10 w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
           <SectionHeader
             eyebrow={t.home.whatWeDoEyebrow}
@@ -124,16 +124,9 @@ export default function HomePage() {
           />
         </div>
 
-        <CircularSplitRoll
-          items={splitRollItems}
-          radius={240}
-          cardSize={340}
-          sectionHeight={75}
-          textSideScale={0.68}
-          textSideOpacity={0.18}
-          background="#fffdf7"
-          titleColor="#0a0a0a"
-        />
+        <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10">
+          <Timeline items={whatWeDoItems} />
+        </div>
 
         <div className="py-10 text-center">
           <Link
