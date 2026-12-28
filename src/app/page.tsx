@@ -35,7 +35,6 @@ export default function HomePage() {
   const pillarLinks = ["/prayer", "/media", "/programs", "/contact"];
   const whatWeDoItems: Timeline02Item[] = t.pillars.map((pillar, idx) => ({
     year: `${pillar.schedule} • ${pillar.platform}`,
-    label: `0${idx + 1}`,
     badge: pillar.subtitle,
     title: pillar.title,
     description: pillar.description,
