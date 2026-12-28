@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useRef, useEffect, useState, type ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import React, { useRef, type ReactNode } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 interface VideoScrollHeroProps {
   videoSrc?: string;
@@ -24,61 +24,32 @@ export function VideoScrollHero({
   children,
   enableAnimations = true,
   className = "",
-  startScale = 0.38,
+  startScale = 0.42,
 }: VideoScrollHeroProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
-  const [scrollScale, setScrollScale] = useState(startScale);
-  const [scrollProgress, setScrollProgress] = useState(0);
-
-  useEffect(() => {
-    if (!enableAnimations || shouldReduceMotion) return;
-
-    const handleScroll = () => {
-      if (!containerRef.current) return;
-
-      const rect = containerRef.current.getBoundingClientRect();
-      const containerHeight = containerRef.current.offsetHeight;
-      const windowHeight = window.innerHeight;
-
-      const scrolled = Math.max(0, -rect.top);
-      const maxScroll = Math.max(1, containerHeight - windowHeight);
-      const progress = Math.min(scrolled / maxScroll, 1);
-
-      const newScale = startScale + progress * (1 - startScale);
-      setScrollProgress(progress);
-      setScrollScale(newScale);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [enableAnimations, shouldReduceMotion, startScale]);
-
   const shouldAnimate = enableAnimations && !shouldReduceMotion;
-  const cornerRadius = shouldAnimate
-    ? `${Math.round((1 - scrollProgress) * 24)}px`
-    : "0px";
+
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
+
+  const scale = useTransform(scrollYProgress, [0, 1], [startScale, 1]);
+  const borderRadius = useTransform(scrollYProgress, [0, 1], [24, 0]);
 
   return (
     <div className={`relative ${className}`}>
-      <div
-        ref={containerRef}
-        className="relative h-[180vh] bg-white"
-      >
+      <div ref={containerRef} className="relative h-[180vh] bg-white">
         {/* Sticky Scaling Container */}
         <div className="sticky top-0 z-10 flex h-screen w-full items-center justify-center overflow-hidden">
-          <div
+          <motion.div
             className="relative flex h-full w-full items-center justify-center will-change-transform"
-            style={{
-              transform: shouldAnimate ? `scale(${scrollScale})` : "scale(1)",
-              transformOrigin: "center center",
-            }}
+            style={shouldAnimate ? { scale } : undefined}
           >
-            <div
+            <motion.div
               className="relative h-screen w-screen overflow-hidden bg-black shadow-2xl"
-              style={{ borderRadius: cornerRadius }}
+              style={shouldAnimate ? { borderRadius } : undefined}
             >
               {videoSrc ? (
                 <video
@@ -97,6 +68,8 @@ export function VideoScrollHero({
                   src={posterImage}
                   alt=""
                   aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-center"
                 />
               )}
@@ -107,7 +80,7 @@ export function VideoScrollHero({
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: 0.2, duration: 0.7 }}
+                transition={{ delay: 0.15, duration: 0.6 }}
               >
                 <div className="mx-auto max-w-3xl text-center text-[#fffdf7]">
                   {eyebrow && (
@@ -118,15 +91,13 @@ export function VideoScrollHero({
                   {title && (
                     <motion.h2
                       className="mt-3 font-serif text-3xl font-semibold leading-tight tracking-tight text-[#fffdf7] sm:text-5xl lg:text-6xl"
-                      initial={{ opacity: 0, y: 24 }}
+                      initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{
-                        delay: 0.25,
-                        duration: 0.7,
-                        type: "spring",
-                        stiffness: 200,
-                        damping: 25,
+                        delay: 0.2,
+                        duration: 0.6,
+                        ease: [0.22, 1, 0.36, 1],
                       }}
                     >
                       {title}
@@ -135,15 +106,13 @@ export function VideoScrollHero({
                   {description && (
                     <motion.p
                       className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-lg"
-                      initial={{ opacity: 0, y: 18 }}
+                      initial={{ opacity: 0, y: 16 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{
-                        delay: 0.35,
-                        duration: 0.7,
-                        type: "spring",
-                        stiffness: 200,
-                        damping: 25,
+                        delay: 0.28,
+                        duration: 0.6,
+                        ease: [0.22, 1, 0.36, 1],
                       }}
                     >
                       {description}
@@ -152,8 +121,8 @@ export function VideoScrollHero({
                   {children && <div className="mt-7">{children}</div>}
                 </div>
               </motion.div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </div>

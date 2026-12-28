@@ -66,15 +66,12 @@ html {
 @keyframes notion-color-reveal {
   0% {
     color: #615d59;
-    filter: blur(4px);
   }
   45% {
     color: #0075de;
-    filter: blur(0px);
   }
   100% {
     color: inherit;
-    filter: blur(0px);
   }
 }
 

@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -71,17 +71,9 @@ export const Timeline = ({
 }: TimelineProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState(1);
-  const containerRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
   const count = items.length;
   const activeItem = items[activeIndex] ?? items[0];
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "center center"],
-  });
-  const horizontalRevealX = useTransform(scrollYProgress, [0, 1], [64, 0]);
-  const horizontalRevealOpacity = useTransform(scrollYProgress, [0, 0.6], [0.25, 1]);
 
   useEffect(() => {
     if (count <= 1) return;
@@ -126,11 +118,13 @@ export const Timeline = ({
 
   return (
     <motion.div
-      ref={containerRef}
-      style={{ x: horizontalRevealX, opacity: horizontalRevealOpacity }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className={cn("w-full overflow-x-clip touch-pan-y select-none", className)}
+      className={cn("w-full touch-pan-y select-none", className)}
     >
       <div className="w-full overflow-hidden">
         <AnimatePresence mode="wait" custom={direction}>
