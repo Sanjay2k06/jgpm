@@ -178,7 +178,7 @@ export const Timeline = ({
                   <img
                     src={activeItem.image}
                     alt={activeItem.title}
-                    className="h-full w-full object-cover object-[50%_25%]"
+                    className="h-full w-full object-cover object-top"
                   />
                 </div>
 

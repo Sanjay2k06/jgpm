@@ -72,7 +72,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
                 <img
                   src={item.image}
                   alt={item.title}
-                  className="h-44 w-full object-cover object-[50%_25%] transition-transform duration-700 hover:scale-105"
+                  className="h-56 w-full object-cover object-top transition-transform duration-700 hover:scale-105"
                 />
               </div>
             )}

@@ -127,12 +127,7 @@ export default function AboutSection3() {
             customVariants={scaleVariants}
             className="group relative"
           >
-            <svg
-              className="w-full"
-              width="100%"
-              height="100%"
-              viewBox="0 0 100 40"
-            >
+            <svg className="pointer-events-none absolute h-0 w-0" aria-hidden="true">
               <defs>
                 <clipPath id="clip-inverted" clipPathUnits="objectBoundingBox">
                   <path
@@ -141,14 +136,18 @@ export default function AboutSection3() {
                   />
                 </clipPath>
               </defs>
-              <image
-                clipPath="url(#clip-inverted)"
-                preserveAspectRatio="xMidYMin slice"
-                width="100%"
-                height="100%"
-                xlinkHref="/gallery/17.jpg"
-              />
             </svg>
+            <div
+              className="aspect-[100/42] w-full overflow-hidden bg-neutral-100"
+              style={{ clipPath: "url(#clip-inverted)" }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/about-ministry.jpg"
+                alt={t.ministry.name}
+                className="h-full w-full object-cover object-[50%_28%]"
+              />
+            </div>
           </TimelineContent>
 
           {/* Stats / Ministry Highlights */}
