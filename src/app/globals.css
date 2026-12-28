@@ -1,26 +1,155 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fffdf7;
+  --foreground: #0a0a0a;
+  --muted: #525252;
+  --surface: #fffdf7;
+  --surface-solid: #fffdf7;
+  --surface-alt: #f7f4ec;
+  --border: #e7e2d6;
+  --accent: #111111;
+  --accent-dark: #000000;
+  --rose: #f7f4ec;
+  --sky: #ece7da;
+  --haze: #fffdf7;
+  --cream: #fffdf7;
+  --navy: #0a0a0a;
+  --font-plus-jakarta: "Plus Jakarta Sans", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-cormorant: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", Times, serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-navy: var(--navy);
+  --font-sans: var(--font-plus-jakarta);
+  --font-serif: var(--font-cormorant);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+}
+
+.bloom-field-gradient {
+  background-color: #fffdf7;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(247, 244, 236, 0.9) 0%, rgba(255, 253, 247, 0) 55%),
+    radial-gradient(circle at 80% 80%, rgba(247, 244, 236, 0.8) 0%, rgba(255, 253, 247, 0) 55%);
 }
 
 body {
-  background: var(--background);
+  background-color: #fffdf7;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* FooterBlock tokens & slots */
+:root {
+  --k-line: rgba(255, 255, 255, 0.14);
+  --k-muted: rgba(255, 255, 255, 0.65);
+  --k-ink: #ffffff;
+  --k-hi: #fffdf7;
+  --k-danger: #fca5a5;
+}
+
+[data-slot="footer-brand"] {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+
+[data-slot="footer-heading"] {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #ffffff;
+}
+
+[data-slot="footer-block-link"] {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.76);
+  transition: color 150ms ease;
+}
+
+[data-slot="footer-block-link"]:hover {
+  color: #ffffff;
+}
+
+[data-slot="footer-field"] {
+  display: flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.25rem 0.25rem 0.25rem 1rem;
+}
+
+[data-slot="footer-field"][data-invalid="true"] {
+  border-color: var(--k-danger);
+}
+
+[data-slot="footer-field"] input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  font-size: 0.875rem;
+  color: #ffffff;
+  outline: none;
+}
+
+[data-slot="footer-field"] input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+[data-slot="footer-field"] button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.25rem;
+  width: 2.25rem;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #0a0a0a;
+  transition: background-color 150ms ease;
+}
+
+[data-slot="footer-field"] button:hover {
+  background: #e5e5e5;
+}
+
+[data-slot="footer-status-dot"] {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
+}
+
+[data-slot="footer-wordmark"] {
+  overflow: hidden;
+  padding-top: 1rem;
+  padding-bottom: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: var(--wordmark-size, 4rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.12);
+  white-space: nowrap;
+  user-select: none;
+}
+
+[data-slot="footer-wordmark"] span {
+  display: inline-block;
 }
