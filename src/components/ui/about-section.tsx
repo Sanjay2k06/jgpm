@@ -146,7 +146,7 @@ export default function AboutSection3() {
                 preserveAspectRatio="xMidYMid slice"
                 width="100%"
                 height="100%"
-                xlinkHref="/gallery/02.jpg"
+                xlinkHref="/gallery/09.jpg"
               />
             </svg>
           </TimelineContent>

@@ -29,6 +29,7 @@ export function VideoScrollHero({
   const containerRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const [scrollScale, setScrollScale] = useState(startScale);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     if (!enableAnimations || shouldReduceMotion) return;
@@ -45,6 +46,7 @@ export function VideoScrollHero({
       const progress = Math.min(scrolled / maxScroll, 1);
 
       const newScale = startScale + progress * (1 - startScale);
+      setScrollProgress(progress);
       setScrollScale(newScale);
     };
 
@@ -55,6 +57,9 @@ export function VideoScrollHero({
   }, [enableAnimations, shouldReduceMotion, startScale]);
 
   const shouldAnimate = enableAnimations && !shouldReduceMotion;
+  const cornerRadius = shouldAnimate
+    ? `${Math.round((1 - scrollProgress) * 24)}px`
+    : "0px";
 
   return (
     <div className={`relative ${className}`}>
@@ -63,15 +68,18 @@ export function VideoScrollHero({
         className="relative h-[180vh] bg-[#fffdf7]"
       >
         {/* Sticky Scaling Container */}
-        <div className="sticky top-0 z-10 flex h-screen w-full items-center justify-center overflow-hidden px-3 sm:px-6">
+        <div className="sticky top-0 z-10 flex h-screen w-full items-center justify-center overflow-hidden">
           <div
-            className="relative flex items-center justify-center will-change-transform"
+            className="relative flex h-full w-full items-center justify-center will-change-transform"
             style={{
               transform: shouldAnimate ? `scale(${scrollScale})` : "scale(1)",
               transformOrigin: "center center",
             }}
           >
-            <div className="relative h-[62vh] w-[92vw] max-w-6xl overflow-hidden rounded-3xl bg-black shadow-2xl sm:h-[68vh] sm:w-[88vw]">
+            <div
+              className="relative h-screen w-screen overflow-hidden bg-black shadow-2xl"
+              style={{ borderRadius: cornerRadius }}
+            >
               {videoSrc ? (
                 <video
                   autoPlay
@@ -95,7 +103,7 @@ export function VideoScrollHero({
 
               {/* Dark Overlay + Ministry Content */}
               <motion.div
-                className="absolute inset-0 flex items-center justify-center rounded-3xl bg-gradient-to-b from-black/70 via-black/55 to-black/75 p-5 sm:p-10"
+                className="absolute inset-0 flex items-center justify-center bg-gradient-to-b from-black/70 via-black/55 to-black/75 p-5 sm:p-10"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}

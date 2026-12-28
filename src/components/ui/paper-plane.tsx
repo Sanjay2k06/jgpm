@@ -852,7 +852,8 @@ export function PaperPlane({
   const css = `
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap');
 .${sc2}{--ac:${accent};font-family:var(--font-sans),ui-sans-serif,system-ui,sans-serif;container-type:inline-size}
-.${sc2} .pp-slot{position:relative;width:100%;max-width:460px;min-height:460px;margin:0 auto;aspect-ratio:440/560}
+.${sc2} .pp-slot{position:relative;width:100%;max-width:100%;min-height:560px;margin:0;aspect-ratio:440/560}
+@media (min-width:1024px){.${sc2} .pp-slot{aspect-ratio:auto;min-height:680px}}
 .${sc2} .pp-paper{position:absolute;inset:0;display:flex;flex-direction:column;padding:9% 9% 7%;background:#fbf9f4;color:#1d2433;border-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 50px -28px rgba(40,30,10,.45),0 2px 6px rgba(40,30,10,.08);
   background-image:repeating-linear-gradient(transparent 0 29px,rgba(60,90,160,.13) 29px 30px);background-position:0 calc(30% - 9px);background-size:100% 100%}
 .${sc2} .pp-paper[data-hide]{visibility:hidden}
