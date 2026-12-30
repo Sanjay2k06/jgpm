@@ -8,7 +8,7 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { MINISTRY_INFO } from "@/data/ministry";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://jgpm-wheat.vercel.app"),
+  metadataBase: new URL("https://www.jesusgoodpart.com"),
   title: {
     default: `${MINISTRY_INFO.name} | ${MINISTRY_INFO.channelName}`,
     template: `%s | ${MINISTRY_INFO.name}`,
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://jgpm-wheat.vercel.app",
+    url: "https://www.jesusgoodpart.com",
     siteName: MINISTRY_INFO.name,
     title: `${MINISTRY_INFO.name} | ${MINISTRY_INFO.channelName}`,
     description:
@@ -77,9 +77,9 @@ const jsonLd = {
   "@type": ["Church", "Organization"],
   name: MINISTRY_INFO.name,
   alternateName: ["Jesus Good Part", "JGPM", MINISTRY_INFO.channelName],
-  url: "https://jgpm-wheat.vercel.app",
-  logo: "https://jgpm-wheat.vercel.app/favicon.jpg",
-  image: "https://jgpm-wheat.vercel.app/images/splash-hero.jpg",
+  url: "https://www.jesusgoodpart.com",
+  logo: "https://www.jesusgoodpart.com/favicon.jpg",
+  image: "https://www.jesusgoodpart.com/images/splash-hero.jpg",
   description:
     "Online Christian ministry and prayer fellowship based in Chennai, India, led by Sis. Katherine Philip and Siebert Philip.",
   telephone: "+91-9790933878",

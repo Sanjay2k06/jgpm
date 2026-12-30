@@ -145,10 +145,10 @@ export const StaggeredMenu = ({
     const offscreen = position === "left" ? -100 : 100;
     const layerStates = layers.map((el) => ({ el, start: offscreen }));
 
-    if (itemEls.length) gsap.set(itemEls, { yPercent: 140, rotate: 10 });
+    if (itemEls.length) gsap.set(itemEls, { yPercent: 100, rotate: 4 });
     if (numberEls.length) gsap.set(numberEls, { "--sm-num-opacity": 0 });
     if (socialTitle) gsap.set(socialTitle, { opacity: 0 });
-    if (socialLinks.length) gsap.set(socialLinks, { y: 25, opacity: 0 });
+    if (socialLinks.length) gsap.set(socialLinks, { y: 18, opacity: 0 });
 
     const tl = gsap.timeline({ paused: true });
 
@@ -156,32 +156,32 @@ export const StaggeredMenu = ({
       tl.fromTo(
         ls.el,
         { xPercent: ls.start, force3D: true },
-        { xPercent: 0, duration: 0.26, ease: "power3.out", force3D: true },
-        i * 0.03
+        { xPercent: 0, duration: 0.48, ease: "power2.out", force3D: true },
+        i * 0.06
       );
     });
 
-    const lastTime = layerStates.length ? (layerStates.length - 1) * 0.03 : 0;
-    const panelInsertTime = lastTime + (layerStates.length ? 0.03 : 0);
-    const panelDuration = 0.34;
+    const lastTime = layerStates.length ? (layerStates.length - 1) * 0.06 : 0;
+    const panelInsertTime = lastTime + (layerStates.length ? 0.06 : 0);
+    const panelDuration = 0.58;
 
     tl.fromTo(
       panel,
       { xPercent: offscreen, force3D: true },
-      { xPercent: 0, duration: panelDuration, ease: "power3.out", force3D: true },
+      { xPercent: 0, duration: panelDuration, ease: "expo.out", force3D: true },
       panelInsertTime
     );
 
     if (itemEls.length) {
-      const itemsStart = panelInsertTime + panelDuration * 0.15;
+      const itemsStart = panelInsertTime + panelDuration * 0.22;
       tl.to(
         itemEls,
         {
           yPercent: 0,
           rotate: 0,
-          duration: 0.42,
+          duration: 0.62,
           ease: "power3.out",
-          stagger: { each: 0.04, from: "start" },
+          stagger: { each: 0.055, from: "start" },
           force3D: true,
         },
         itemsStart
@@ -191,20 +191,20 @@ export const StaggeredMenu = ({
         tl.to(
           numberEls,
           {
-            duration: 0.3,
+            duration: 0.45,
             ease: "power2.out",
             "--sm-num-opacity": 1,
-            stagger: { each: 0.03, from: "start" },
+            stagger: { each: 0.05, from: "start" },
           },
-          itemsStart + 0.04
+          itemsStart + 0.06
         );
       }
     }
 
     if (socialTitle || socialLinks.length) {
-      const socialsStart = panelInsertTime + panelDuration * 0.3;
+      const socialsStart = panelInsertTime + panelDuration * 0.35;
       if (socialTitle) {
-        tl.to(socialTitle, { opacity: 1, duration: 0.28, ease: "power2.out" }, socialsStart);
+        tl.to(socialTitle, { opacity: 1, duration: 0.45, ease: "power2.out" }, socialsStart);
       }
       if (socialLinks.length) {
         tl.to(
@@ -212,15 +212,15 @@ export const StaggeredMenu = ({
           {
             y: 0,
             opacity: 1,
-            duration: 0.3,
-            ease: "power3.out",
-            stagger: { each: 0.04, from: "start" },
+            duration: 0.48,
+            ease: "power2.out",
+            stagger: { each: 0.05, from: "start" },
             force3D: true,
             onComplete: () => {
               gsap.set(socialLinks, { clearProps: "opacity" });
             },
           },
-          socialsStart + 0.02
+          socialsStart + 0.04
         );
       }
     }
@@ -254,13 +254,13 @@ export const StaggeredMenu = ({
 
     closeTweenRef.current = gsap.to(all, {
       xPercent: offscreen,
-      duration: 0.22,
-      ease: "power3.out",
+      duration: 0.42,
+      ease: "power2.inOut",
       force3D: true,
       overwrite: "auto",
       onComplete: () => {
         const itemEls = Array.from(panel.querySelectorAll<HTMLElement>(".sm-panel-itemLabel"));
-        if (itemEls.length) gsap.set(itemEls, { yPercent: 140, rotate: 10 });
+        if (itemEls.length) gsap.set(itemEls, { yPercent: 100, rotate: 4 });
 
         const numberEls = Array.from(
           panel.querySelectorAll<HTMLElement>(".sm-panel-list[data-numbering] .sm-panel-item")

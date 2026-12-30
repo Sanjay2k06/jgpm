@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://jgpm-wheat.vercel.app/sitemap.xml",
-    host: "https://jgpm-wheat.vercel.app",
+    sitemap: "https://www.jesusgoodpart.com/sitemap.xml",
+    host: "https://www.jesusgoodpart.com",
   };
 }

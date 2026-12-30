@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://jgpm-wheat.vercel.app";
+const BASE_URL = "https://www.jesusgoodpart.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
