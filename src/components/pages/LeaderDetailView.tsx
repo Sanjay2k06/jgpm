@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookOpen, Clock, Radio } from "lucide-react";
 import { YoutubeIcon } from "@/components/SocialIcons";
-import { HeroBackdrop } from "@/components/HeroBackdrop";
+import { PageHero } from "@/components/PageHero";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { MINISTRY_INFO } from "@/data/ministry";
 import { useLanguage } from "@/context/LanguageContext";
@@ -69,45 +69,21 @@ export function LeaderDetailView({ leaderIndex }: { leaderIndex: 0 | 1 }) {
 
   return (
     <div>
-      <section className="relative overflow-hidden bg-black py-24 sm:py-28">
-        <HeroBackdrop />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/25"
-        />
-        <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 [text-shadow:0_2px_12px_rgba(0,0,0,0.5)]">
-          <Link
-            href="/about"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white/85 hover:text-white hover:underline"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            <span>{backLabel}</span>
-          </Link>
-
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-white/80">
-            {leader.role}
-          </p>
-          <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight text-white sm:text-5xl">
-            {leader.name}
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/90">
-            {leader.bio}
-          </p>
-        </div>
-
-        {/* Bottom Curved White Wave Divider */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1440 72"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute right-0 bottom-0 left-0 z-10 h-8 w-full text-[#fffdf7] sm:h-12"
+      <PageHero
+        eyebrow={leader.role}
+        title={leader.name}
+        description={leader.bio}
+      >
+        <Link
+          href="/about"
+          className="group inline-flex w-fit shrink-0 items-center gap-3 rounded-full bg-[#000000] py-2 pr-5 pl-2 text-xs font-semibold uppercase tracking-[0.14em] text-white shadow-sm transition-colors hover:bg-black/75 sm:text-sm"
         >
-          <path
-            fill="currentColor"
-            d="M0,36 C360,72 1080,0 1440,36 L1440,72 L0,72 Z"
-          />
-        </svg>
-      </section>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 transition-transform group-hover:-translate-x-0.5">
+            <ArrowLeft className="h-4 w-4" />
+          </span>
+          <span>{backLabel}</span>
+        </Link>
+      </PageHero>
 
       <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12">
