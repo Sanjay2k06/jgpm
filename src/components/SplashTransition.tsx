@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { Cross } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 interface PageMeta {
@@ -76,24 +75,21 @@ export function SplashTransition({ children }: { children: ReactNode }) {
           <img
             src="/images/splash-mobile.jpg"
             alt={activeMeta.title}
-            className="pointer-events-none absolute inset-0 block h-full w-full object-contain object-center md:hidden"
+            className="pointer-events-none absolute inset-0 block h-full w-full object-cover object-center md:hidden"
           />
           {/* Desktop / Tablet Landscape Route Splash Image */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/splash-hero.jpg"
             alt={activeMeta.title}
-            className="pointer-events-none absolute inset-0 hidden h-full w-full object-contain object-center md:block"
+            className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-center md:block"
           />
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-black/45"
           />
           <div className="relative z-10 max-w-xl px-4 py-6">
-            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm">
-              <Cross className="h-5 w-5" />
-            </div>
-            <p className="mt-4 text-xs font-semibold uppercase tracking-[0.22em] text-white/85">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/85">
               {activeMeta.eyebrow}
             </p>
             <h2 className="mt-2 font-serif text-3xl font-semibold italic text-white drop-shadow-md sm:text-5xl">

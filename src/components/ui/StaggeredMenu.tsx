@@ -155,20 +155,20 @@ export const StaggeredMenu = ({
     layerStates.forEach((ls, i) => {
       tl.fromTo(
         ls.el,
-        { xPercent: ls.start },
-        { xPercent: 0, duration: 0.5, ease: "power4.out" },
-        i * 0.07
+        { xPercent: ls.start, force3D: true },
+        { xPercent: 0, duration: 0.26, ease: "power3.out", force3D: true },
+        i * 0.03
       );
     });
 
-    const lastTime = layerStates.length ? (layerStates.length - 1) * 0.07 : 0;
-    const panelInsertTime = lastTime + (layerStates.length ? 0.08 : 0);
-    const panelDuration = 0.65;
+    const lastTime = layerStates.length ? (layerStates.length - 1) * 0.03 : 0;
+    const panelInsertTime = lastTime + (layerStates.length ? 0.03 : 0);
+    const panelDuration = 0.34;
 
     tl.fromTo(
       panel,
-      { xPercent: offscreen },
-      { xPercent: 0, duration: panelDuration, ease: "power4.out" },
+      { xPercent: offscreen, force3D: true },
+      { xPercent: 0, duration: panelDuration, ease: "power3.out", force3D: true },
       panelInsertTime
     );
 
@@ -179,9 +179,10 @@ export const StaggeredMenu = ({
         {
           yPercent: 0,
           rotate: 0,
-          duration: 1,
-          ease: "power4.out",
-          stagger: { each: 0.1, from: "start" },
+          duration: 0.42,
+          ease: "power3.out",
+          stagger: { each: 0.04, from: "start" },
+          force3D: true,
         },
         itemsStart
       );
@@ -190,20 +191,20 @@ export const StaggeredMenu = ({
         tl.to(
           numberEls,
           {
-            duration: 0.6,
+            duration: 0.3,
             ease: "power2.out",
             "--sm-num-opacity": 1,
-            stagger: { each: 0.08, from: "start" },
+            stagger: { each: 0.03, from: "start" },
           },
-          itemsStart + 0.1
+          itemsStart + 0.04
         );
       }
     }
 
     if (socialTitle || socialLinks.length) {
-      const socialsStart = panelInsertTime + panelDuration * 0.4;
+      const socialsStart = panelInsertTime + panelDuration * 0.3;
       if (socialTitle) {
-        tl.to(socialTitle, { opacity: 1, duration: 0.5, ease: "power2.out" }, socialsStart);
+        tl.to(socialTitle, { opacity: 1, duration: 0.28, ease: "power2.out" }, socialsStart);
       }
       if (socialLinks.length) {
         tl.to(
@@ -211,14 +212,15 @@ export const StaggeredMenu = ({
           {
             y: 0,
             opacity: 1,
-            duration: 0.55,
+            duration: 0.3,
             ease: "power3.out",
-            stagger: { each: 0.08, from: "start" },
+            stagger: { each: 0.04, from: "start" },
+            force3D: true,
             onComplete: () => {
               gsap.set(socialLinks, { clearProps: "opacity" });
             },
           },
-          socialsStart + 0.04
+          socialsStart + 0.02
         );
       }
     }
@@ -228,16 +230,12 @@ export const StaggeredMenu = ({
   }, [position]);
 
   const playOpen = useCallback(() => {
-    if (busyRef.current) return;
-    busyRef.current = true;
+    closeTweenRef.current?.kill();
+    closeTweenRef.current = null;
+    busyRef.current = false;
     const tl = buildOpenTimeline();
     if (tl) {
-      tl.eventCallback("onComplete", () => {
-        busyRef.current = false;
-      });
       tl.play(0);
-    } else {
-      busyRef.current = false;
     }
   }, [buildOpenTimeline]);
 
@@ -256,8 +254,9 @@ export const StaggeredMenu = ({
 
     closeTweenRef.current = gsap.to(all, {
       xPercent: offscreen,
-      duration: 0.32,
-      ease: "power3.in",
+      duration: 0.22,
+      ease: "power3.out",
+      force3D: true,
       overwrite: "auto",
       onComplete: () => {
         const itemEls = Array.from(panel.querySelectorAll<HTMLElement>(".sm-panel-itemLabel"));

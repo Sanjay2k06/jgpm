@@ -33,11 +33,10 @@ export function GalleryView() {
   const activeItem = selectedIndex !== null ? items[selectedIndex] : null;
 
   return (
-    <div className="bg-[#fffdf7] text-[#0a0a0a]">
+    <div className="bg-white text-[#0d0d0d]">
       <PageHero
         eyebrow={t.splash["/gallery"].eyebrow}
         title={t.splash["/gallery"].title}
-        description={t.splash["/gallery"].subtitle}
       />
 
       <main className="mx-auto w-full max-w-[1600px] px-[2vw] py-16 pb-28">
@@ -60,35 +59,23 @@ export function GalleryView() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl overflow-hidden rounded-3xl bg-[#fffdf7] shadow-2xl"
+            className="relative flex max-h-[90vh] max-w-[92vw] items-center justify-center"
           >
             <button
               type="button"
               onClick={() => setSelectedIndex(null)}
               aria-label="Close image"
-              className="absolute top-4 right-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black text-[#fffdf7] shadow-md transition-colors hover:bg-neutral-800"
+              className="fixed top-5 right-5 z-20 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/80 text-white shadow-lg transition-colors hover:bg-black"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="max-h-[78vh] w-full overflow-hidden bg-black">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={activeItem.src}
-                alt=""
-                className="h-full max-h-[78vh] w-full object-contain"
-              />
-            </div>
-
-            <div className="flex justify-end p-4 sm:p-5">
-              <button
-                type="button"
-                onClick={() => setSelectedIndex(null)}
-                className="rounded-full bg-black px-6 py-2 text-sm font-semibold text-[#fffdf7] transition-colors hover:bg-neutral-800"
-              >
-                Close
-              </button>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={activeItem.src}
+              alt=""
+              className="max-h-[88vh] max-w-[92vw] rounded-2xl object-contain shadow-2xl"
+            />
           </div>
         </div>
       )}

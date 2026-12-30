@@ -177,9 +177,9 @@ export function WindowGrid({
                   <img
                     src={it.src}
                     alt={it.alt}
-                    loading="eager"
+                    loading={i < 6 ? "eager" : "lazy"}
                     decoding="async"
-                    className="size-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                    className="size-full object-cover object-top transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                   />
                 </div>
               </div>

@@ -14,6 +14,7 @@ export interface TeamMember {
   name: string;
   designation: string;
   imageSrc: string;
+  imageClassName?: string;
   href?: string;
   socialLinks?: TeamSocialLink[];
 }
@@ -170,7 +171,10 @@ export const TeamSection = React.forwardRef<HTMLElement, TeamSectionProps>(
                       alt={member.name}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-110"
+                      className={cn(
+                        "h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-110",
+                        member.imageClassName
+                      )}
                     />
                   </div>
 

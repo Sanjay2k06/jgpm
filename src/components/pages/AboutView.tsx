@@ -84,22 +84,40 @@ export function AboutView() {
           {t.leaders.map((leader, idx) => {
             const href =
               idx === 0 ? "/about/katherine-philip" : "/about/siebert-philip";
+            const imageSrc =
+              idx === 0 ? "/gallery/08.jpg" : "/images/siebert-philip.jpg";
+            const imagePos =
+              idx === 0 ? "object-top" : "object-[35%_32%]";
             return (
               <Link
                 key={leader.name}
                 href={href}
                 className="group block rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[var(--accent)] hover:shadow-md"
               >
-                <span className="rounded-full bg-[var(--surface-alt)] px-3 py-1 text-xs font-semibold text-[var(--accent-dark)]">
-                  {leader.role}
-                </span>
-                <div className="mt-4 flex items-center justify-between gap-2">
-                  <h3 className="font-serif text-3xl font-semibold text-[var(--foreground)] group-hover:text-[var(--accent-dark)]">
-                    {leader.name}
-                  </h3>
-                  <ArrowRight className="h-5 w-5 text-[var(--muted)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--accent-dark)]" />
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                  <div className="h-28 w-28 shrink-0 overflow-hidden rounded-full border-2 border-[var(--border)] bg-[#f9f9f8] transition-colors group-hover:border-[var(--accent)] sm:h-32 sm:w-32">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={imageSrc}
+                      alt={leader.name}
+                      loading="lazy"
+                      decoding="async"
+                      className={`h-full w-full object-cover ${imagePos} transition-transform duration-500 group-hover:scale-105`}
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <span className="rounded-full bg-[var(--surface-alt)] px-3 py-1 text-xs font-semibold text-[var(--accent-dark)]">
+                      {leader.role}
+                    </span>
+                    <div className="mt-3 flex items-center justify-between gap-2">
+                      <h3 className="font-serif text-3xl font-semibold text-[var(--foreground)] group-hover:text-[var(--accent-dark)]">
+                        {leader.name}
+                      </h3>
+                      <ArrowRight className="h-5 w-5 shrink-0 text-[var(--muted)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--accent-dark)]" />
+                    </div>
+                  </div>
                 </div>
-                <p className="mt-3 text-base leading-relaxed text-[var(--muted)]">
+                <p className="mt-4 text-base leading-relaxed text-[var(--muted)]">
                   {leader.bio}
                 </p>
               </Link>

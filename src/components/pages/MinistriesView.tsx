@@ -57,11 +57,11 @@ export function MinistriesView() {
         fillAt={32}
         aspect={1.55}
         radius={16}
-        backgroundColor="#fffdf7"
-        inkColor="#0a0a0a"
-        accentColor="#0a0a0a"
+        backgroundColor="#ffffff"
+        inkColor="#0d0d0d"
+        accentColor="#0075de"
         titleFont="Cormorant Garamond"
-        titleWeight={600}
+        titleWeight={700}
       />
 
       {/* Outreach Channels */}

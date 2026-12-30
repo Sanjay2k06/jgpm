@@ -134,7 +134,8 @@ export default function HomePage() {
             name: t.leaders[1]?.name ?? "Siebert Philip",
             designation:
               t.leaders[1]?.role ?? "Ministry Leader & Broadcast Coordinator",
-            imageSrc: "/gallery/10.jpg",
+            imageSrc: "/images/siebert-philip.jpg",
+            imageClassName: "!object-[35%_32%]",
             href: "/about/siebert-philip",
           },
           {
